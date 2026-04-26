@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="modal-auth" class="modal active">
+        <div class="modal-content modal-auth-content">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="register">Registrarse</button>
+            </div>
+            
+            <div id="auth-login" class="auth-form-container active">
+                <form id="form-login">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="Tu contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                </form>
+            </div>
+            
+            <div id="auth-register" class="auth-form-container">
+                <form id="form-register">
+                    <div class="form-group">
+                        <label for="register-nombre">Nombre</label>
+                        <input type="text" id="register-nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Crear Cuenta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        <header class="header">
+            <h1>🧠 MASTERAGENDA AI</h1>
+            <div class="header-controls">
+                <span id="user-info" class="user-info"></span>
+                <button id="btn-logout" class="btn btn-secondary btn-logout">Cerrar Sesión</button>
+                <button id="btn-toggle-dark" class="btn btn-icon" title="Modo oscuro">🌙</button>
+                <button id="btn-hoy" class="btn btn-secondary">Hoy</button>
+                <div class="navigation">
+                    <button id="btn-anterior" class="btn btn-icon">◀</button>
+                    <h2 id="titulo-periodo"></h2>
+                    <button id="btn-siguiente" class="btn btn-icon">▶</button>
+                </div>
+                <div class="view-switcher">
+                    <button class="btn btn-view active" data-view="day">Día</button>
+                    <button class="btn btn-view" data-view="week">Semana</button>
+                    <button class="btn btn-view" data-view="month">Mes</button>
+                    <button class="btn btn-view" data-view="objetivos">Objetivos</button>
+                    <button class="btn btn-view" data-view="analisis">Análisis</button>
+                    <button class="btn btn-view" data-view="pausas">Pausas</button>
+                    <button class="btn btn-view" data-view="tareas">Tareas</button>
+                </div>
+                <button id="btn-plan-upgrade" class="btn btn-premium">🚀 Planes</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div id="calendar-view" class="calendar-container"></div>
+        </main>
+
+        <button id="btn-nuevo-evento" class="btn btn-primary btn-floating">+</button>
+    </div>
+
+    <div id="modal-objetivo" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo-objetivo">Nuevo Objetivo</h3>
+                <button class="btn-close btn-close-objetivo">&times;</button>
+            </div>
+            <form id="form-objetivo">
+                <input type="hidden" id="objetivo-id">
+                <div class="form-group">
+                    <label for="objetivo-titulo">Título del Objetivo</label>
+                    <input type="text" id="objetivo-titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="objetivo-descripcion">Descripción</label>
+                    <textarea id="objetivo-descripcion" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="objetivo-tipo">Tipo de Plazo</label>
+                        <select id="objetivo-tipo">
+                            <option value="corto_plazo">Corto Plazo (< 1 mes)</option>
+                            <option value="mediano_plazo">Mediano Plazo (1-6 meses)</option>
+                            <option value="largo_plazo">Largo Plazo (> 6 meses)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="objetivo-fecha-limite">Fecha Límite</label>
+                        <input type="date" id="objetivo-fecha-limite">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Micro-tareas</label>
+                    <div id="micro-tareas-container"></div>
+                    <button type="button" id="btn-agregar-tarea" class="btn btn-sm btn-secondary">+ Agregar Tarea</button>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-cancel-objetivo">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Objetivo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-evento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Nuevo Evento</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <form id="form-evento">
+                <input type="hidden" id="evento-id">
+                <div class="form-group">
+                    <label for="evento-titulo">Título</label>
+                    <input type="text" id="evento-titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="evento-descripcion">Descripción</label>
+                    <textarea id="evento-descripcion" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evento-fecha">Fecha</label>
+                        <input type="date" id="evento-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evento-hora-inicio">Hora Inicio</label>
+                        <input type="time" id="evento-hora-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evento-hora-fin">Hora Fin</label>
+                        <input type="time" id="evento-hora-fin" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="evento-prioridad">Prioridad</label>
+                    <select id="evento-prioridad">
+                        <option value="baja">Baja</option>
+                        <option value="media" selected>Media</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+                <div id="sugerencia-ia" class="sugerencia-ia hidden">
+                    <div class="sugerencia-header">
+                        <span>💡 Sugerencia de IA</span>
+                        <button type="button" id="btn-aplicar-sugerencia" class="btn btn-sm btn-primary">Aplicar</button>
+                    </div>
+                    <p id="sugerencia-texto"></p>
+                </div>
+                <div id="conflicto-alert" class="conflicto-alert hidden">
+                    <p>⚠️ <strong>Conflicto detectado:</strong> <span id="conflicto-texto"></span></p>
+                    <button type="button" id="btn-auto-reorganizar" class="btn btn-sm btn-warning">Auto-reorganizar</button>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-eliminar" class="btn btn-danger hidden">Eliminar</button>
+                    <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="asistente-ia" class="asistente-container">
+        <div id="asistente-toggle" class="asistente-toggle">
+            🤖
+        </div>
+        <div id="asistente-panel" class="asistente-panel">
+            <div class="asistente-header">
+                <h3>🧠 MASTERAGENDA AI</h3>
+                <button id="asistente-close" class="btn-close-asistente">&times;</button>
+            </div>
+            <div id="asistente-chat" class="asistente-chat">
+                <div class="mensaje ia">
+                    <div class="mensaje-burbuja">
+                        ¡Hola! Soy tu asistente personal IA. ¿En qué puedo ayudarte hoy?
+                        <div class="sugerencias-rapidas">
+                            <button class="btn-sugerencia" data-msg="¿Qué debo hacer hoy?">¿Qué debo hacer hoy?</button>
+                            <button class="btn-sugerencia" data-msg="Optimiza mi día">Optimiza mi día</button>
+                            <button class="btn-sugerencia" data-msg="Estoy atrasado, reorganiza">Estoy atrasado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="asistente-input-container">
+                <input type="text" id="asistente-input" placeholder="Pregúntame algo..." />
+                <button id="asistente-send" class="btn-send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-planes" class="modal">
+        <div class="modal-content modal-planes">
+            <div class="modal-header">
+                <h3>🚀 Planes y Precios</h3>
+                <button class="btn-close btn-close-planes">&times;</button>
+            </div>
+            <div id="planes-container"></div>
+        </div>
+    </div>
+
+    <div id="modal-tarea" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo-tarea">Nueva Tarea</h3>
+                <button class="btn-close btn-close-tarea">&times;</button>
+            </div>
+            <form id="form-tarea">
+                <input type="hidden" id="tarea-id">
+                <div class="form-group">
+                    <label for="tarea-titulo">Título de la Tarea</label>
+                    <input type="text" id="tarea-titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="tarea-descripcion">Descripción</label>
+                    <textarea id="tarea-descripcion" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tarea-prioridad">Prioridad</label>
+                        <select id="tarea-prioridad">
+                            <option value="urgente">Urgente</option>
+                            <option value="importante" selected>Importante</option>
+                            <option value="delegable">Delegable</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tarea-categoria">Categoría</label>
+                        <input type="text" id="tarea-categoria" placeholder="Ej: trabajo, personal">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tarea-fecha-limite">Fecha Límite</label>
+                        <input type="date" id="tarea-fecha-limite">
+                    </div>
+                    <div class="form-group">
+                        <label for="tarea-evento-rel">Evento Relacionado</label>
+                        <input type="text" id="tarea-evento-rel" placeholder="ID del evento">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="tarea-repetitiva"> Tarea Repetitiva
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-cancel-tarea">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js?v=26"></script>
+</body>
+</html>

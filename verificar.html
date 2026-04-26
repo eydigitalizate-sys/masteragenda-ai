@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar SQLite - Agenda Inteligente</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 { color: #4f46e5; margin-bottom: 20px; font-size: 2rem; }
+        h2 { color: #1f2937; margin: 25px 0 15px 0; font-size: 1.3rem; }
+        .status-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        .success { background: #d1fae5; color: #065f46; border: 2px solid #10b981; }
+        .error { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
+        .warning { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+        .info { background: #dbeafe; color: #1e40af; border: 2px solid #3b82f6; }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 10px 5px;
+        }
+        .btn-primary { background: #4f46e5; color: white; }
+        .btn-primary:hover { background: #4338ca; transform: translateY(-2px); }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .btn-secondary { background: #6b7280; color: white; }
+        .btn-secondary:hover { background: #4b5563; transform: translateY(-2px); }
+        .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .steps {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .steps ol {
+            margin-left: 20px;
+        }
+        .steps li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Verificación de SQLite</h1>
+        
+        <div id="status-container">
+            <p>Verificando disponibilidad de SQLite en tu XAMPP...</p>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="verificarSQLite()">🔄 Verificar SQLite</button>
+            <button class="btn btn-success" onclick="instalarBD()" id="btn-instalar" style="display:none;">📦 Instalar Base de Datos</button>
+            <button class="btn btn-secondary" onclick="window.location.href='index.html'">🚀 Ir a la Agenda</button>
+        </div>
+
+        <div id="resultado"></div>
+
+        <div id="instrucciones" class="steps" style="display:none;">
+            <h2>📝 Para activar SQLite:</h2>
+            <ol>
+                <li>Abre: <code>C:\xampp\php\php.ini</code></li>
+                <li>Busca la línea: <code>;extension=sqlite3</code></li>
+                <li>Quita el punto y coma: <code>extension=sqlite3</code></li>
+                <li>Guarda el archivo</li>
+                <li>Reinicia Apache en XAMPP Control Panel</li>
+                <li>Recarga esta página</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        async function verificarSQLite() {
+            const statusContainer = document.getElementById('status-container');
+            const resultado = document.getElementById('resultado');
+            const btnInstalar = document.getElementById('btn-instalar');
+            const instrucciones = document.getElementById('instrucciones');
+            
+            statusContainer.innerHTML = '<div class="status-box warning">⏳ Verificando SQLite...</div>';
+            resultado.style.display = 'none';
+            instrucciones.style.display = 'none';
+
+            try {
+                const response = await fetch('verificar_sqlite.php');
+                const html = await response.text();
+                
+                if (html.includes('✅')) {
+                    statusContainer.innerHTML = '<div class="status-box success">✅ SQLite está disponible y funcionando correctamente</div>';
+                    resultado.style.display = 'block';
+                    resultado.className = 'success';
+                    resultado.innerHTML = '<strong>¡Perfecto!</strong> SQLite está listo para usar.';
+                    btnInstalar.style.display = 'inline-block';
+                    instrucciones.style.display = 'none';
+                } else {
+                    statusContainer.innerHTML = '<div class="status-box error">❌ SQLite NO está activado</div>';
+                    resultado.style.display = 'block';
+                    resultado.className = 'error';
+                    resultado.innerHTML = '<strong>SQLite no está habilitado</strong><br>Sigue las instrucciones abaixo.';
+                    btnInstalar.style.display = 'none';
+                    instrucciones.style.display = 'block';
+                }
+            } catch (error) {
+                statusContainer.innerHTML = '<div class="status-box error">❌ Error de conexión</div>';
+                resultado.style.display = 'block';
+                resultado.className = 'error';
+                resultado.innerHTML = '<strong>Error:</strong> ' + error.message + '<br><br>Asegúrate de que XAMPP Apache esté ejecutándose.';
+                instrucciones.style.display = 'none';
+            }
+        }
+
+        async function instalarBD() {
+            const resultado = document.getElementById('resultado');
+            resultado.style.display = 'block';
+            resultado.className = 'warning';
+            resultado.innerHTML = '⏳ Creando base de datos SQLite...';
+
+            try {
+                const hoy = new Date().toISOString().split('T')[0];
+                const response = await fetch(`api_sqlite.php?action=by_date&fecha=${hoy}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    resultado.className = 'success';
+                    resultado.innerHTML = `
+                        <strong>✅ ¡Instalación exitosa!</strong><br>
+                        La base de datos SQLite está lista.<br>
+                        Eventos actuales: ${data.data.length}<br><br>
+                        <strong>¡Ahora ya puedes usar la Agenda Inteligente!</strong><br>
+                        <button class="btn btn-success" onclick="window.location.href='index.html'">Ir a la Agenda</button>
+                    `;
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (error) {
+                resultado.className = 'error';
+                resultado.innerHTML = `<strong>❌ Error:</strong> ${error.message}`;
+            }
+        }
+
+        // Verificar automáticamente al cargar la página
+        window.addEventListener('DOMContentLoaded', verificarSQLite);
+    </script>
+</body>
+</html>

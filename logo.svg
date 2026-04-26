@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fondo circular con gradiente -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E3A8A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60A5FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Círculo de fondo -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)"/>
+  
+  <!-- Icono de cerebro/circuito IA -->
+  <g transform="translate(256, 256)">
+    <!-- Círculo exterior del cerebro -->
+    <circle cx="0" cy="0" r="140" fill="none" stroke="url(#brainGrad)" stroke-width="8"/>
+    
+    <!-- Neuronas/conexiones IA -->
+    <!-- Centro -->
+    <circle cx="0" cy="0" r="30" fill="url(#brainGrad)"/>
+    
+    <!-- Conexiones superiores -->
+    <line x1="0" y1="-30" x2="0" y2="-90" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="-90" r="15" fill="#60A5FA"/>
+    
+    <!-- Conexión superior derecha -->
+    <line x1="25" y1="-15" x2="70" y2="-60" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="70" cy="-60" r="15" fill="#8B5CF6"/>
+    
+    <!-- Conexión derecha -->
+    <line x1="30" y1="0" x2="90" y2="0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="0" r="15" fill="#60A5FA"/>
+    
+    <!-- Conexión inferior derecha -->
+    <line x1="25" y1="15" x2="70" y2="60" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="70" cy="60" r="15" fill="#8B5CF6"/>
+    
+    <!-- Conexión inferior -->
+    <line x1="0" y1="30" x2="0" y2="90" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="90" r="15" fill="#60A5FA"/>
+    
+    <!-- Conexión inferior izquierda -->
+    <line x1="-25" y1="15" x2="-70" y2="60" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-70" cy="60" r="15" fill="#8B5CF6"/>
+    
+    <!-- Conexión izquierda -->
+    <line x1="-30" y1="0" x2="-90" y2="0" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-90" cy="0" r="15" fill="#60A5FA"/>
+    
+    <!-- Conexión superior izquierda -->
+    <line x1="-25" y1="-15" x2="-70" y2="-60" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-70" cy="-60" r="15" fill="#8B5CF6"/>
+    
+    <!-- Líneas de conexión adicionales -->
+    <line x1="0" y1="-90" x2="70" y2="-60" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="70" y1="-60" x2="90" y2="0" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="90" y1="0" x2="70" y2="60" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="70" y1="60" x2="0" y2="90" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="0" y1="90" x2="-70" y2="60" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="-70" y1="60" x2="-90" y2="0" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="-90" y1="0" x2="-70" y2="-60" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="-70" y1="-60" x2="0" y2="-90" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  
+  <!-- Texto MA (iniciales) -->
+  <text x="256" y="280" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle" opacity="0.3">MA</text>
+</svg>

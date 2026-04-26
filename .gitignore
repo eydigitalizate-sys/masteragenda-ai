@@ -1,0 +1,32 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.sqlite
+*.sqlite-journal
+
+# Logs
+*.log
+error_log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+test_*.php
+check_requirements.php
+tmp/
+cache/
+
+# Subir al hosting (NO incluir)
+# .env - cada entorno tiene el suyo
+# agenda.sqlite - se crea automáticamente

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Inteligente - Inicio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 900px;
+            width: 100%;
+        }
+        h1 { color: #4f46e5; margin-bottom: 10px; font-size: 2.2rem; }
+        h2 { color: #1f2937; margin: 25px 0 15px 0; font-size: 1.4rem; }
+        .subtitle { color: #6b7280; font-size: 1.1rem; margin-bottom: 30px; }
+        .step-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4f46e5;
+        }
+        .step-card h3 { color: #4f46e5; margin-bottom: 10px; }
+        .step-card p { color: #4b5563; line-height: 1.6; margin: 8px 0; }
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-primary { background: #4f46e5; color: white; }
+        .btn-primary:hover { background: #4338ca; transform: translateY(-2px); }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; transform: translateY(-2px); }
+        .buttons { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 25px; justify-content: center; }
+        .info-box {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3b82f6;
+        }
+        .info-box p { color: #1e40af; line-height: 1.6; margin: 8px 0; }
+        .success-box {
+            background: #d1fae5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #10b981;
+        }
+        .success-box p { color: #065f46; line-height: 1.6; margin: 8px 0; }
+        .warning-box {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f59e0b;
+        }
+        .warning-box p { color: #92400e; line-height: 1.6; margin: 8px 0; }
+        code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .feature-item::before { content: "✅ "; }
+        .mysql-fix {
+            background: #fee2e2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ef4444;
+        }
+        .mysql-fix h3 { color: #dc2626; margin-bottom: 10px; }
+        .mysql-fix p { color: #7f1d1d; line-height: 1.6; margin: 8px 0; }
+        .mysql-fix ol { margin-left: 20px; margin-top: 10px; }
+        .mysql-fix li { margin: 8px 0; color: #7f1d1d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Agenda Inteligente</h1>
+        <p class="subtitle">Sistema de gestión de eventos con IA - Versión SQLite</p>
+
+        <div class="warning-box">
+            <h3>⚠️ IMPORTANTE: Problema con MySQL</h3>
+            <p>Has reportado un error con MySQL (shutdown unexpectedly). <strong>No te preocupes</strong>, la Agenda Inteligente funciona perfectamente con <strong>SQLite</strong> que NO requiere MySQL.</p>
+            <p>SQLite guarda todos los datos en un archivo local y es más rápido para uso individual.</p>
+        </div>
+
+        <h2>🚀 Pasos para comenzar:</h2>
+
+        <div class="step-card">
+            <h3>Paso 1: Verificar que SQLite está disponible</h3>
+            <p>SQLite viene incluido con XAMPP. Solo necesitamos verificar que está habilitado.</p>
+            <button class="btn btn-primary" onclick="window.location.href='verificar.html'">🔍 Verificar SQLite Ahora</button>
+        </div>
+
+        <div class="step-card">
+            <h3>Paso 2: Instalar Base de Datos (si es necesario)</h3>
+            <p>Si SQLite está disponible, podemos crear la base de datos automáticamente.</p>
+            <button class="btn btn-success" onclick="window.location.href='instalar_sqlite.html'">📦 Instalar BD SQLite</button>
+        </div>
+
+        <div class="step-card">
+            <h3>Paso 3: ¡Usar la Agenda!</h3>
+            <p>Una vez que SQLite esté configurado, ya puedes usar la Agenda Inteligente.</p>
+            <button class="btn btn-primary" onclick="window.location.href='index.html'">🚀 Ir a la Agenda</button>
+        </div>
+
+        <div class="mysql-fix">
+            <h3>🔧 Solución opcional: Arreglar MySQL</h3>
+            <p>Si prefieres usar MySQL en lugar de SQLite, aquí están los pasos para solucionar el error:</p>
+            <ol>
+                <li><strong>Cerrar XAMPP completamente</strong></li>
+                <li>Eliminar archivos de bloqueo: Ve a <code>C:\xampp\mysql\data\</code> y elimina <code>ib_logfile0</code>, <code>ib_logfile1</code>, y <code>ibdata1</code> (haz backup primero)</li>
+                <li>Abre CMD como Administrador y ejecuta: <code>netstat -ano | findstr :3306</code></li>
+                <li>Si hay procesos usando el puerto 3306, elimínalos con: <code>taskkill /PID [numero] /F</code></li>
+                <li>Reinicia XAMPP e inicia MySQL</li>
+            </ol>
+            <p><strong>Nota:</strong> Esto es opcional. La Agenda funciona perfectamente con SQLite.</p>
+        </div>
+
+        <h2>✨ Funcionalidades incluidas:</h2>
+        <div class="features">
+            <div class="feature-item">Crear, editar y eliminar eventos</div>
+            <div class="feature-item">Vistas: Día, Semana, Mes</div>
+            <div class="feature-item">IA sugiere horarios óptimos</div>
+            <div class="feature-item">IA reorganiza conflictos automáticamente</div>
+            <div class="feature-item">Prioridades (alta, media, baja)</div>
+            <div class="feature-item">Base de datos SQLite incluida</div>
+            <div class="feature-item">Funciona sin MySQL</div>
+            <div class="feature-item">Diseño responsivo</div>
+        </div>
+
+        <div class="info-box">
+            <h3>💡 ¿Por qué SQLite?</h3>
+            <p>• No necesita MySQL ni servicio de base de datos</p>
+            <p>• No hay problemas de puertos bloqueados</p>
+            <p>• Todo se guarda en un solo archivo (agenda.sqlite)</p>
+            <p>• Más rápido y ligero para uso individual</p>
+            <p>• Compatible con XAMPP</p>
+        </div>
+
+        <div class="buttons">
+            <a href="verificar.html" class="btn btn-primary">🔍 Verificar SQLite</a>
+            <a href="index.html" class="btn btn-success">🚀 Ir a la Agenda</a>
+        </div>
+    </div>
+</body>
+</html>

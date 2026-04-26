@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests - MASTERAGENDA AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f9fafb;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .test-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .test-summary h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .stat-card.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .stat-card.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .test-list {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .test-item {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .test-item:last-child {
+            border-bottom: none;
+        }
+
+        .test-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        .test-info {
+            flex: 1;
+        }
+
+        .test-name {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .test-desc {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        .test-status {
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .test-status.pass {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .test-status.fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notice {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #1e40af;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Tests - MASTERAGENDA AI</h1>
+
+        <div class="notice">
+            <strong>Nota:</strong> Asegúrate de que XAMPP (Apache) esté ejecutándose antes de ejecutar los tests.
+        </div>
+
+        <div class="test-summary">
+            <h2>Resumen de Tests</h2>
+            <div class="stats">
+                <div class="stat-card info">
+                    <div class="stat-number" id="total-tests">0</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-number" id="passed-tests">0</div>
+                    <div class="stat-label">Aprobados</div>
+                </div>
+                <div class="stat-card error">
+                    <div class="stat-number" id="failed-tests">0</div>
+                    <div class="stat-label">Fallados</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-list" id="test-list">
+            <p style="text-align: center; color: #6b7280; padding: 40px;">Haz clic en "Ejecutar Todos los Tests" para comenzar</p>
+        </div>
+
+        <button class="btn" onclick="runAllTests()">🔄 Ejecutar Todos los Tests</button>
+    </div>
+
+    <script>
+        const API_URL = '/AGENDA/api_sqlite.php';
+        
+        class TestRunner {
+            constructor() {
+                this.tests = [];
+                this.results = [];
+            }
+
+            addTest(name, description, testFn) {
+                this.tests.push({ name, description, testFn });
+            }
+
+            async runTest(test) {
+                try {
+                    const startTime = performance.now();
+                    const result = await test.testFn();
+                    const duration = performance.now() - startTime;
+                    
+                    return {
+                        name: test.name,
+                        description: test.description,
+                        status: result && result.success ? 'pass' : 'fail',
+                        message: result ? (result.message || 'OK') : 'Sin respuesta',
+                        duration: duration.toFixed(2)
+                    };
+                } catch (error) {
+                    let errorMsg = error.message;
+                    if (errorMsg.includes('<') || errorMsg.includes('DOCTYPE')) {
+                        errorMsg = 'API devolvió HTML. Verifica que XAMPP esté ejecutándose';
+                    }
+                    
+                    return {
+                        name: test.name,
+                        description: test.description,
+                        status: 'fail',
+                        message: errorMsg,
+                        duration: '0'
+                    };
+                }
+            }
+
+            async runAll() {
+                this.results = [];
+                for (const test of this.tests) {
+                    const result = await this.runTest(test);
+                    this.results.push(result);
+                }
+                return this.results;
+            }
+
+            getSummary() {
+                const total = this.results.length;
+                const passed = this.results.filter(r => r.status === 'pass').length;
+                const failed = total - passed;
+                return { total, passed, failed };
+            }
+        }
+
+        const runner = new TestRunner();
+
+        // Test 1: Conexión API
+        runner.addTest(
+            'Conexión API',
+            'Verifica que la API esté accesible y devuelva JSON',
+            async () => {
+                const response = await fetch(`${API_URL}?action=verificar_sesion`);
+                const contentType = response.headers.get('content-type');
+                
+                if (!contentType || !contentType.includes('application/json')) {
+                    throw new Error('La API no devolvió JSON');
+                }
+                
+                const data = await response.json();
+                
+                if (data.success !== undefined) {
+                    return { success: true, message: 'API conectada correctamente' };
+                }
+                return { success: false, message: 'Respuesta inválida' };
+            }
+        );
+
+        // Test 2: Registro de usuario
+        runner.addTest(
+            'Registro de Usuario',
+            'Verifica el registro de nuevos usuarios con hash de contraseña',
+            async () => {
+                const testEmail = `test${Date.now()}@test.com`;
+                const response = await fetch(`${API_URL}?action=registro`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre: 'Test User',
+                        email: testEmail,
+                        password: 'test123456'
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    return { success: true, message: 'Usuario registrado correctamente' };
+                }
+                return { success: false, message: data.error || data.message };
+            }
+        );
+
+        // Test 3: Crear evento
+        runner.addTest(
+            'Crear Evento',
+            'Verifica la creación de eventos en calendario',
+            async () => {
+                const eventId = `evt_test_${Date.now()}`;
+                const response = await fetch(`${API_URL}?action=evento`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: eventId,
+                        titulo: 'Evento de Prueba',
+                        descripcion: 'Test automatizado',
+                        fecha: '2026-04-25',
+                        hora_inicio: '10:00',
+                        hora_fin: '11:00',
+                        prioridad: 'media'
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    return { success: true, message: 'Evento creado correctamente' };
+                }
+                return { success: false, message: data.error || data.message };
+            }
+        );
+
+        // Test 4: Leer eventos
+        runner.addTest(
+            'Leer Eventos',
+            'Verifica la lectura de eventos por fecha',
+            async () => {
+                const response = await fetch(`${API_URL}?action=by_date&fecha=2026-04-25`);
+                const data = await response.json();
+                
+                if (data.success && Array.isArray(data.data)) {
+                    return { success: true, message: `Eventos leídos: ${data.data.length}` };
+                }
+                return { success: false, message: 'Error leyendo eventos' };
+            }
+        );
+
+        // Test 5: Crear objetivo
+        runner.addTest(
+            'Crear Objetivo',
+            'Verifica la creación de objetivos con micro-tareas',
+            async () => {
+                const response = await fetch(`${API_URL}?action=objetivo`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: `obj_test_${Date.now()}`,
+                        titulo: 'Objetivo de Prueba',
+                        descripcion: 'Test automatizado',
+                        tipo: 'corto_plazo',
+                        fecha_limite: '2026-05-25'
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    return { success: true, message: 'Objetivo creado correctamente' };
+                }
+                return { success: false, message: data.error || data.message };
+            }
+        );
+
+        // Test 6: Crear tarea
+        runner.addTest(
+            'Crear Tarea',
+            'Verifica la creación de tareas con priorización IA',
+            async () => {
+                const response = await fetch(`${API_URL}?action=tarea_crear`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        titulo: 'Tarea de Prueba',
+                        descripcion: 'Test automatizado',
+                        prioridad: 'importante',
+                        categoria: 'test'
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    return { success: true, message: 'Tarea creada correctamente' };
+                }
+                return { success: false, message: data.error || data.message };
+            }
+        );
+
+        // Test 7: Planes disponibles
+        runner.addTest(
+            'Planes Disponibles',
+            'Verifica la lista de planes del modelo freemium',
+            async () => {
+                const response = await fetch(`${API_URL}?action=planes_disponibles`);
+                const data = await response.json();
+                
+                if (data.success && data.data && typeof data.data === 'object') {
+                    const numPlanes = Object.keys(data.data).length;
+                    return { success: true, message: `Planes disponibles: ${numPlanes}` };
+                }
+                return { success: false, message: 'Error cargando planes' };
+            }
+        );
+
+        // Test 8: Análisis de productividad
+        runner.addTest(
+            'Análisis Productividad',
+            'Verifica el análisis de productividad con estadísticas',
+            async () => {
+                const response = await fetch(`${API_URL}?action=analisis_productividad&fecha_inicio=2026-04-01&fecha_fin=2026-04-25`);
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    return { success: true, message: 'Análisis obtenido correctamente' };
+                }
+                return { success: false, message: data.error || 'Error en análisis' };
+            }
+        );
+
+        // Test 9: IA Asistente
+        runner.addTest(
+            'IA Asistente',
+            'Verifica la respuesta del asistente conversacional IA',
+            async () => {
+                const response = await fetch(`${API_URL}?action=ia_responder`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mensaje: 'Hola, ¿qué debo hacer hoy?'
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success && data.respuesta) {
+                    return { success: true, message: 'IA respondió correctamente' };
+                }
+                return { success: false, message: 'Error en respuesta IA' };
+            }
+        );
+
+        // Test 10: Crear pausa activa
+        runner.addTest(
+            'Crear Pausa Activa',
+            'Verifica el registro de pausas activas para balance vida-trabajo',
+            async () => {
+                const response = await fetch(`${API_URL}?action=registrar_pausa`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fecha: '2026-04-25',
+                        hora: '10:30',
+                        tipo: 'activa',
+                        duracion: 5
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    return { success: true, message: 'Pausa creada correctamente' };
+                }
+                return { success: false, message: data.error || data.message };
+            }
+        );
+
+        async function renderResults(results) {
+            const testList = document.getElementById('test-list');
+            testList.innerHTML = '';
+
+            results.forEach(result => {
+                const testItem = document.createElement('div');
+                testItem.className = 'test-item';
+                testItem.innerHTML = `
+                    <div class="test-icon">${result.status === 'pass' ? '✅' : '❌'}</div>
+                    <div class="test-info">
+                        <div class="test-name">${result.name}</div>
+                        <div class="test-desc">${result.description}</div>
+                        <div class="test-desc" style="margin-top: 5px; font-style: italic;">${result.message} (${result.duration}ms)</div>
+                    </div>
+                    <div class="test-status ${result.status}">${result.status === 'pass' ? 'Aprobado' : 'Fallado'}</div>
+                `;
+                testList.appendChild(testItem);
+            });
+
+            const summary = runner.getSummary();
+            document.getElementById('total-tests').textContent = summary.total;
+            document.getElementById('passed-tests').textContent = summary.passed;
+            document.getElementById('failed-tests').textContent = summary.failed;
+        }
+
+        async function runAllTests() {
+            document.getElementById('test-list').innerHTML = '<p style="text-align: center; color: #6b7280; padding: 40px;">Ejecutando tests...</p>';
+            
+            const results = await runner.runAll();
+            renderResults(results);
+            
+            const summary = runner.getSummary();
+            if (summary.failed === 0) {
+                setTimeout(() => {
+                    alert(`✅ ¡Todos los tests aprobados!\n\nTotal: ${summary.total}\nAprobados: ${summary.passed}`);
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+# 📅 AGENDA INTELIGENTE - GUÍA DE INSTALACIÓN Y USO
+
+## ✅ PROBLEMAS SOLUCIONADOS
+
+1. ✅ **Corregido conflicto de nombres de campos**: La API usa `hora_inicio`/`hora_fin` y JavaScript ahora maneja ambos formatos
+2. ✅ **Corregido typo en CSS**: `.conflicto-alert` en lugar de `.conflicte-alert`
+3. ✅ **Agregado async/await**: Las funciones de guardar y eliminar ahora son asíncronas correctamente
+4. ✅ **Integración SQLite completa**: La app funciona con SQLite sin necesidad de MySQL
+5. ✅ **Archivos recreados**: Todos los archivos del proyecto están completos y funcionales
+
+---
+
+## 🚀 INSTALACIÓN PASO A PASO
+
+### Paso 1: Verificar que Apache está funcionando
+
+1. Abre **XAMPP Control Panel** como Administrador
+2. Verifica que **Apache** esté en **verde** (Start)
+3. Si está detenido, haz clic en **Start**
+
+### Paso 2: Verificar SQLite
+
+1. Abre tu navegador y ve a:
+   ```
+   http://localhost/AGENDA/verificar.html
+   ```
+2. La página verificará automáticamente si SQLite está disponible
+3. Si ves ✅ **SQLite está disponible**, continúa al siguiente paso
+4. Si ves ❌ **SQLite NO está activado**, sigue estas instrucciones:
+   - Abre: `C:\xampp\php\php.ini`
+   - Busca: `;extension=sqlite3`
+   - Cambia a: `extension=sqlite3` (quita el `;` del inicio)
+   - Guarda el archivo
+   - Reinicia Apache en XAMPP
+
+### Paso 3: Usar la Agenda
+
+1. Abre tu navegador y ve a:
+   ```
+   http://localhost/AGENDA/index.html
+   ```
+2. ¡Listo! La agenda debería funcionar perfectamente
+
+---
+
+## 📁 ARCHIVOS DEL PROYECTO
+
+```
+AGENDA/
+├── index.html              # Página principal
+├── styles.css              # Estilos CSS (corregido)
+├── app.js                  # JavaScript completo con SQLite
+├── api_sqlite.php          # API REST para SQLite
+├── verificar_sqlite.php    # Verificación de SQLite
+├── verificar.html          # Página de verificación
+├── inicio.html             # Página de inicio con instrucciones
+└── agenda.sqlite           # Base de datos (se crea automáticamente)
+```
+
+---
+
+## 🔧 SOLUCIÓN DE PROBLEMAS
+
+### Error 403 Forbidden
+
+**Problema:** "You don't have permission to access this resource"
+
+**Solución:**
+1. Abre XAMPP Control Panel como **Administrador**
+2. Detén Apache (Stop)
+3. Haz clic en **Config** → **httpd.conf**
+4. Busca: `<Directory "C:/xampp/htdocs">`
+5. Asegúrate de que tenga: `Require all granted`
+6. Guarda y reinicia Apache
+
+### Error de MySQL "shutdown unexpectedly"
+
+**Solución:** ¡No necesitas MySQL! La Agenda funciona con SQLite. Solo usa:
+```
+http://localhost/AGENDA/index.html
+```
+
+### SQLite no está disponible
+
+**Solución:**
+1. Abre: `C:\xampp\php\php.ini`
+2. Busca (Ctrl+F): `;extension=sqlite3`
+3. Cambia a: `extension=sqlite3`
+4. Guarda el archivo
+5. Reinicia Apache en XAMPP
+
+---
+
+## 📖 FUNCIONALIDADES
+
+✅ **Vistas múltiples**: Día, Semana, Mes
+✅ **Crear, editar y eliminar eventos**
+✅ **IA que sugiere horarios óptimos**
+✅ **Detección automática de conflictos**
+✅ **Reorganización automática de eventos conflictivos**
+✅ **Prioridades**: Alta, Media, Baja
+✅ **Base de datos SQLite**: Sin necesidad de MySQL
+✅ **Diseño responsivo**: Funciona en móviles y escritorio
+
+---
+
+## 🎯 CÓMO USAR
+
+### Crear un evento:
+1. Haz clic en el botón **+** (esquina inferior derecha)
+2. Completa los campos: Título, Fecha, Hora Inicio, Hora Fin
+3. Selecciona la prioridad
+4. (Opcional) La IA te sugerirá un horario óptimo
+5. Haz clic en **Guardar**
+
+### Editar un evento:
+1. Haz clic en cualquier evento en el calendario
+2. Modifica los campos que necesites
+3. Haz clic en **Guardar**
+
+### Eliminar un evento:
+1. Haz clic en el evento
+2. Haz clic en **Eliminar**
+3. Confirma la eliminación
+
+### Usar sugerencias de IA:
+1. Al crear un evento, la IA detectará si hay conflictos
+2. Te sugerirá horarios óptimos automáticamente
+3. Haz clic en **Aplicar** para usar la sugerencia
+4. Si hay conflictos, haz clic en **Auto-reorganizar**
+
+---
+
+## 🔍 VERIFICACIÓN DE INSTALACIÓN
+
+Para verificar que todo está funcionando:
+
+1. ✅ Apache está en verde en XAMPP
+2. ✅ Ve a `http://localhost/AGENDA/verificar.html`
+3. ✅ Deberías ver "SQLite está disponible"
+4. ✅ Ve a `http://localhost/AGENDA/index.html`
+5. ✅ Deberías ver la interfaz de la Agenda
+
+¡Si ves la interfaz, todo está funcionando correctamente!
+
+---
+
+## 💡 NOTAS IMPORTANTES
+
+- **Los datos se guardan en**: `C:\xampp\htdocs\AGENDA\agenda.sqlite`
+- **No necesitas MySQL**: SQLite es suficiente para uso individual
+- **Backup**: Copia el archivo `agenda.sqlite` para hacer respaldo
+- **Puerto por defecto**: `http://localhost:80/AGENDA/`
+
+---
+
+## 🆘 SOPORTE
+
+Si tienes problemas:
+
+1. Verifica que Apache esté funcionando en XAMPP
+2. Verifica que SQLite esté habilitado en PHP
+3. Revisa la consola del navegador (F12) para ver errores
+4. Asegúrate de usar la URL correcta: `http://localhost/AGENDA/index.html`
+
+---
+
+**¡Disfruta tu Agenda Inteligente! 🎉**

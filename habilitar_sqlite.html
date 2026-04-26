@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilitar SQLite - Agenda Inteligente</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 { color: #dc2626; margin-bottom: 20px; }
+        h2 { color: #1f2937; margin: 25px 0 15px 0; }
+        .step {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4f46e5;
+        }
+        .step h3 { 
+            color: #4f46e5; 
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .step p { 
+            color: #4b5563; 
+            line-height: 1.8; 
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+        .step code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .step .instruction {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #3b82f6;
+        }
+        .step .instruction strong {
+            color: #1e40af;
+        }
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 10px 5px;
+        }
+        .btn-primary { background: #4f46e5; color: white; }
+        .btn-primary:hover { background: #4338ca; transform: translateY(-2px); }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .success-box {
+            background: #d1fae5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #10b981;
+        }
+        .success-box h3 { color: #065f46; margin-bottom: 10px; }
+        .success-box p { color: #065f46; line-height: 1.6; }
+        .warning-box {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f59e0b;
+        }
+        .warning-box h3 { color: #92400e; margin-bottom: 10px; }
+        .warning-box p { color: #92400e; line-height: 1.6; }
+        .screenshot {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 0.95rem;
+            border: 1px solid #d1d5db;
+        }
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9fafb;
+            border-radius: 6px;
+            border-left: 3px solid #10b981;
+        }
+        .checklist li::before {
+            content: "☐ ";
+            font-size: 1.2rem;
+            color: #4f46e5;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Habilitar SQLite en XAMPP</h1>
+        
+        <div class="warning-box">
+            <h3>⚠️ Estado actual</h3>
+            <p>SQLite NO está habilitado en tu instalación de XAMPP. Esto es necesario para que funcione la Agenda Inteligente.</p>
+        </div>
+
+        <h2>Instrucciones paso a paso:</h2>
+
+        <div class="step">
+            <h3>Paso 1: Cerrar XAMPP completamente</h3>
+            <p>1. Cierra el panel de control de XAMPP</p>
+            <p>2. Asegúrate de que no esté ejecutándose en la barra de tareas</p>
+        </div>
+
+        <div class="step">
+            <h3>Paso 2: Abrir el archivo php.ini</h3>
+            <div class="instruction">
+                <strong>📂 Ruta del archivo:</strong><br>
+                <code>C:\xampp\php\php.ini</code>
+            </div>
+            <p><strong>Opciones para abrirlo:</strong></p>
+            <p>• Presiona <code>Win + R</code>, pega la ruta y presiona Enter</p>
+            <p>• O abre el Bloc de notas y navega a esa ruta</p>
+        </div>
+
+        <div class="step">
+            <h3>Paso 3: Buscar la extensión sqlite3</h3>
+            <p><strong>En el archivo php.ini:</strong></p>
+            <p>1. Presiona <code>Ctrl + F</code> para buscar</p>
+            <p>2. Busca: <code>;extension=sqlite3</code></p>
+            <p>3. Deberías ver algo así:</p>
+            <div class="screenshot">
+                ;extension=sqlite3<br>
+                ;extension=soap<br>
+                ;extension=sockets<br>
+                ;extension=sodium
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Paso 4: Habilitar la extensión</h3>
+            <div class="instruction">
+                <strong>✏️ Cambia:</strong><br>
+                <code style="background: #fee2e2; color: #dc2626;">;extension=sqlite3</code><br><br>
+                <strong>Por:</strong><br>
+                <code style="background: #d1fae5; color: #065f46;">extension=sqlite3</code>
+            </div>
+            <p><strong>⚠️ IMPORTANTE:</strong> Solo quita el punto y coma (<code>;</code>) del inicio de la línea</p>
+        </div>
+
+        <div class="step">
+            <h3>Paso 5: Guardar el archivo</h3>
+            <p>1. Guarda los cambios (<code>Ctrl + S</code>)</p>
+            <p>2. Cierra el editor de texto</p>
+        </div>
+
+        <div class="step">
+            <h3>Paso 6: Reiniciar XAMPP</h3>
+            <p>1. Abre XAMPP Control Panel <strong>como Administrador</strong></p>
+            <p>2. Haz clic en <strong>Start</strong> junto a Apache</p>
+            <p>3. Espera a que esté en verde</p>
+        </div>
+
+        <div class="success-box">
+            <h3>✅ Verificación</h3>
+            <p>Después de completar los pasos anteriores:</p>
+            <p>1. Abre tu navegador</p>
+            <p>2. Ve a: <code>http://localhost/AGENDA/verificar.html</code></p>
+            <p>3. Deberías ver: <strong>✅ SQLite está disponible</strong></p>
+        </div>
+
+        <h2>Lista de verificación:</h2>
+        <ul class="checklist">
+            <li>XAMPP cerrado antes de editar</li>
+            <li>Archivo php.ini abierto</li>
+            <li>Línea sqlite3 encontrada</li>
+            <li>Punto y coma (;) eliminado</li>
+            <li>Archivo guardado</li>
+            <li>XAMPP reiniciado como Administrador</li>
+            <li>Apache en verde (funcionando)</li>
+            <li>SQLite verificado correctamente</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-primary" onclick="window.location.href='verificar.html'">✅ Verificar SQLite Ahora</button>
+            <button class="btn btn-success" onclick="window.location.href='index.html'">🚀 Ir a la Agenda</button>
+        </div>
+
+        <div class="warning-box" style="margin-top: 30px;">
+            <h3>💡 ¿Necesitas ayuda?</h3>
+            <p>Si tienes problemas, revisa el archivo <strong>GUIA_INSTALACION.txt</strong> incluido en el proyecto.</p>
+        </div>
+    </div>
+</body>
+</html>
